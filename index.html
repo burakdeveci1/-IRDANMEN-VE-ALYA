@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kaderin İki Yüzü — Prenses Alya'nın Seçimi</title>
+  <title>Kaderin İki Yüzü — Aurelia Taht Oyunları</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #090612;
-      --bg-card: rgba(18, 13, 33, 0.78);
+      --bg-card: rgba(18, 13, 33, 0.85);
       --gold: #f5c96b;
-      --gold-dim: rgba(245, 201, 107, 0.25);
+      --gold-dim: rgba(245, 201, 107, 0.28);
       --burak-blue: #38bdf8;
       --tony-purple: #a855f7;
       --danger-red: #ef4444;
@@ -39,7 +39,6 @@
       position: relative;
     }
 
-    /* Dinamik Arka Plan ve Parçacıklar */
     #ambient-bg {
       position: fixed;
       inset: 0;
@@ -55,17 +54,24 @@
       pointer-events: none;
     }
 
-    /* Ekran Sarsıntısı ve Parlama Efektleri */
+    /* Düğün Kutlaması Tam Ekran Havai Fişek & Konfeti Canvas */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+    }
+
     @keyframes screenShake {
       0%, 100% { transform: translate(0, 0); }
-      20% { transform: translate(-8px, 6px); }
-      40% { transform: translate(8px, -6px); }
-      60% { transform: translate(-6px, -4px); }
-      80% { transform: translate(6px, 4px); }
+      20% { transform: translate(-10px, 7px); }
+      40% { transform: translate(10px, -7px); }
+      60% { transform: translate(-7px, -5px); }
+      80% { transform: translate(7px, 5px); }
     }
 
     .shake {
-      animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+      animation: screenShake 0.5s cubic-bezier(.36,.07,.19,.97) both;
     }
 
     #flash-overlay {
@@ -74,13 +80,12 @@
       pointer-events: none;
       z-index: 50;
       opacity: 0;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.45s ease;
     }
 
-    /* Ana Konteyner */
     .app-container {
       width: 100%;
-      max-width: 880px;
+      max-width: 960px;
       padding: 20px;
       z-index: 10;
     }
@@ -88,11 +93,13 @@
     /* Üst Bilgi Barı */
     .top-bar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-bottom: 18px;
       padding: 12px 20px;
-      background: rgba(15, 10, 28, 0.65);
+      background: rgba(15, 10, 28, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       backdrop-filter: blur(12px);
@@ -103,12 +110,12 @@
       color: var(--gold);
       font-size: 0.9rem;
       letter-spacing: 1.5px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .stats-group {
       display: flex;
-      gap: 16px;
+      gap: 12px;
       align-items: center;
       font-size: 0.85rem;
     }
@@ -117,7 +124,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -135,7 +142,7 @@
     }
 
     .sound-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.16);
     }
 
     /* Sahne Kartı */
@@ -144,11 +151,11 @@
       border: 1px solid var(--gold-dim);
       border-radius: 24px;
       padding: 32px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(245, 201, 107, 0.04);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 0 35px rgba(245, 201, 107, 0.05);
       backdrop-filter: blur(16px);
       position: relative;
       overflow: hidden;
-      transition: transform 0.4s ease, opacity 0.4s ease;
+      transition: transform 0.35s ease, opacity 0.35s ease;
     }
 
     .scene-card.fade-out {
@@ -156,19 +163,19 @@
       transform: translateY(12px);
     }
 
-    /* Görsel Sahne Alanı (SVG Karakterler + Animasyon) */
+    /* Görsel Sahne Alanı */
     .stage-visual {
       width: 100%;
-      height: 230px;
+      height: 255px;
       border-radius: 16px;
-      background: linear-gradient(180deg, rgba(12, 8, 24, 0.8) 0%, rgba(28, 19, 52, 0.9) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: linear-gradient(180deg, rgba(12, 8, 24, 0.85) 0%, rgba(28, 19, 52, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       margin-bottom: 24px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      gap: 28px;
-      padding: 0 20px;
+      gap: 16px;
+      padding: 0 16px;
       position: relative;
       overflow: hidden;
     }
@@ -179,18 +186,24 @@
       align-items: center;
       transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       position: relative;
+      z-index: 2;
     }
 
     .character-slot svg {
-      width: 145px;
-      height: 185px;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
+      width: 130px;
+      height: 178px;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65));
       animation: floatChar 3.5s ease-in-out infinite;
     }
 
-    .character-slot:nth-child(2) svg {
-      animation-delay: 0.8s;
+    .character-slot.small-char svg {
+      width: 104px;
+      height: 142px;
     }
+
+    .character-slot:nth-child(2) svg { animation-delay: 0.6s; }
+    .character-slot:nth-child(3) svg { animation-delay: 1.2s; }
+    .character-slot:nth-child(4) svg { animation-delay: 1.8s; }
 
     @keyframes floatChar {
       0%, 100% { transform: translateY(0px); }
@@ -199,46 +212,110 @@
 
     .char-label {
       position: absolute;
-      bottom: 10px;
-      background: rgba(9, 6, 18, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 3px 12px;
+      bottom: 8px;
+      background: rgba(9, 6, 18, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
     }
 
-    /* Özel Final Animasyon Efektleri */
-    .poison-mist {
+    /* Düğün Kutlama Animasyonu Öğeleri */
+    .wedding-arch {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, rgba(168, 85, 247, 0.45) 60%, transparent 100%);
-      animation: pulsePoison 2s infinite alternate;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(253, 224, 71, 0.35) 0%, transparent 55%),
+        radial-gradient(circle at 25% 50%, rgba(244, 114, 182, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 75% 50%, rgba(56, 189, 248, 0.22) 0%, transparent 50%);
+      animation: weddingPulse 2.2s ease-in-out infinite alternate;
       pointer-events: none;
     }
 
-    @keyframes pulsePoison {
-      0% { opacity: 0.3; transform: scale(0.95); }
-      100% { opacity: 0.85; transform: scale(1.08); }
+    @keyframes weddingPulse {
+      0% { opacity: 0.6; transform: scale(0.98); }
+      100% { opacity: 1; transform: scale(1.04); }
+    }
+
+    .wedding-banner-ribbon {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(245, 201, 107, 0.15), rgba(245, 201, 107, 0.45), rgba(245, 201, 107, 0.15));
+      border: 1px solid rgba(245, 201, 107, 0.65);
+      color: #fef08a;
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      padding: 5px 20px;
+      border-radius: 999px;
+      box-shadow: 0 0 22px rgba(245, 201, 107, 0.4);
+      animation: ribbonFloat 2.5s ease-in-out infinite alternate;
+      z-index: 6;
+      white-space: nowrap;
+    }
+
+    @keyframes ribbonFloat {
+      0% { transform: translateX(-50%) translateY(0px); }
+      100% { transform: translateX(-50%) translateY(-4px); }
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: 20px;
+      font-size: 1.35rem;
+      animation: riseHeart 3s ease-in infinite;
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.7));
+    }
+
+    @keyframes riseHeart {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateY(-210px) scale(1.25); opacity: 0; }
+    }
+
+    .wedding-dance svg {
+      animation: danceJoy 1.3s ease-in-out infinite alternate !important;
+    }
+
+    @keyframes danceJoy {
+      0% { transform: translateY(0px) rotate(-2deg); }
+      100% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    /* Diğer Sahne Efektleri */
+    .poison-mist {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.38) 0%, rgba(16, 185, 129, 0.35) 55%, transparent 100%);
+      animation: weddingPulse 2s infinite alternate;
+      pointer-events: none;
     }
 
     .sword-clash {
       position: absolute;
-      top: 45%;
+      top: 46%;
       left: 50%;
-      width: 160px;
-      height: 6px;
-      background: linear-gradient(90deg, transparent, #fff, #38bdf8, transparent);
-      transform: translate(-50%, -50%) rotate(-35deg);
-      box-shadow: 0 0 25px #38bdf8, 0 0 50px #fff;
-      animation: slashAnim 0.6s ease-out forwards;
+      width: 240px;
+      height: 7px;
+      background: linear-gradient(90deg, transparent, #ef4444, #fff, #ef4444, transparent);
+      transform: translate(-50%, -50%) rotate(-32deg);
+      box-shadow: 0 0 28px #ef4444, 0 0 55px #fff;
+      animation: slashAnim 0.55s ease-out forwards;
+      z-index: 5;
     }
 
     @keyframes slashAnim {
       0% { width: 0; opacity: 1; }
-      50% { width: 240px; opacity: 1; }
-      100% { width: 220px; opacity: 0.7; }
+      50% { width: 290px; opacity: 1; }
+      100% { width: 240px; opacity: 0.85; }
     }
 
     /* Hikaye Metni */
@@ -251,11 +328,11 @@
     }
 
     .story-text {
-      font-size: 1.03rem;
-      line-height: 1.72;
+      font-size: 1.02rem;
+      line-height: 1.75;
       color: #e2e8f0;
       margin-bottom: 28px;
-      min-height: 82px;
+      min-height: 92px;
     }
 
     /* 2 Seçenek Butonları */
@@ -265,17 +342,15 @@
       gap: 16px;
     }
 
-    @media (max-width: 650px) {
-      .choices-grid {
-        grid-template-columns: 1fr;
-      }
-      .scene-card {
-        padding: 22px;
-      }
+    @media (max-width: 680px) {
+      .choices-grid { grid-template-columns: 1fr; }
+      .scene-card { padding: 22px; }
+      .character-slot svg { width: 86px; height: 128px; }
+      .character-slot.small-char svg { width: 70px; height: 105px; }
     }
 
     .choice-btn {
-      background: linear-gradient(145deg, rgba(30, 22, 54, 0.9), rgba(18, 13, 33, 0.95));
+      background: linear-gradient(145deg, rgba(30, 22, 54, 0.92), rgba(18, 13, 33, 0.96));
       border: 1px solid rgba(245, 201, 107, 0.3);
       border-radius: 16px;
       padding: 18px 20px;
@@ -283,8 +358,6 @@
       color: var(--text-main);
       cursor: pointer;
       transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      position: relative;
-      overflow: hidden;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -293,8 +366,8 @@
     .choice-btn:hover {
       transform: translateY(-3px);
       border-color: var(--gold);
-      box-shadow: 0 12px 28px rgba(245, 201, 107, 0.16);
-      background: linear-gradient(145deg, rgba(45, 33, 78, 0.95), rgba(24, 17, 44, 0.98));
+      box-shadow: 0 12px 28px rgba(245, 201, 107, 0.18);
+      background: linear-gradient(145deg, rgba(45, 33, 78, 0.96), rgba(24, 17, 44, 0.99));
     }
 
     .choice-tag {
@@ -306,24 +379,23 @@
     }
 
     .choice-desc {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 500;
-      line-height: 1.45;
+      line-height: 1.48;
     }
 
-    /* Başlangıç & Son Ekranı Özel Butonları */
     .primary-btn {
       background: linear-gradient(135deg, #f5c96b 0%, #d97706 100%);
       color: #090612;
       font-family: 'Cinzel', serif;
       font-weight: 800;
-      font-size: 1.05rem;
-      padding: 15px 34px;
+      font-size: 1.02rem;
+      padding: 15px 32px;
       border: none;
       border-radius: 14px;
       cursor: pointer;
-      letter-spacing: 1px;
-      box-shadow: 0 10px 25px rgba(245, 201, 107, 0.3);
+      letter-spacing: 0.8px;
+      box-shadow: 0 10px 25px rgba(245, 201, 107, 0.32);
       transition: all 0.25s ease;
       display: inline-flex;
       align-items: center;
@@ -332,7 +404,7 @@
 
     .primary-btn:hover {
       transform: scale(1.03);
-      box-shadow: 0 14px 32px rgba(245, 201, 107, 0.45);
+      box-shadow: 0 14px 32px rgba(245, 201, 107, 0.48);
     }
 
     .ending-banner {
@@ -346,16 +418,22 @@
       margin-bottom: 12px;
     }
 
-    .ending-bad {
-      background: rgba(239, 68, 68, 0.18);
+    .ending-vengeance {
+      background: rgba(239, 68, 68, 0.2);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.45);
+      border: 1px solid rgba(239, 68, 68, 0.5);
     }
 
-    .ending-good {
-      background: rgba(56, 189, 248, 0.18);
-      color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.45);
+    .ending-sacrifice {
+      background: rgba(168, 85, 247, 0.2);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.5);
+    }
+
+    .ending-wedding {
+      background: rgba(245, 201, 107, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(245, 201, 107, 0.6);
     }
   </style>
 </head>
@@ -363,17 +441,18 @@
 
   <div id="ambient-bg"></div>
   <canvas id="particles"></canvas>
+  <canvas id="celebration-canvas"></canvas>
   <div id="flash-overlay"></div>
 
   <div class="app-container">
     <div class="top-bar">
-      <div class="chapter-badge" id="chapter-label">GİRİŞ • KRALİYET BALOSU</div>
+      <div class="chapter-badge" id="chapter-label">GİRİŞ • AURELİA SARAYI</div>
       <div class="stats-group">
-        <div class="affinity-pill" title="Prens Burak'a Güven">
+        <div class="affinity-pill" title="Prens Burak Yolu">
           <span style="color:#38bdf8;">🛡️ Burak:</span>
           <strong id="burak-score">0</strong>
         </div>
-        <div class="affinity-pill" title="Tony'nin Etkisi">
+        <div class="affinity-pill" title="Tony Yolu">
           <span style="color:#c084fc;">🍷 Tony:</span>
           <strong id="tony-score">0</strong>
         </div>
@@ -392,7 +471,7 @@
 
   <script>
     /* =========================================================
-       1. WEB AUDIO API İLE SENTETİK SES EFEKTLERİ
+       1. SES EFEKTLERİ VE DÜĞÜN MARŞI MELODİSİ
        ========================================================= */
     let soundEnabled = true;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -404,12 +483,12 @@
       if (audioCtx.state === 'suspended') audioCtx.resume();
 
       const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
 
       if (type === 'click') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
         osc.type = 'sine';
         osc.frequency.setValueAtTime(520, now);
         osc.frequency.exponentialRampToValueAtTime(780, now + 0.12);
@@ -417,22 +496,40 @@
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
         osc.start(now);
         osc.stop(now + 0.15);
-      } else if (type === 'sword') {
+      } else if (type === 'sword' || type === 'vengeance') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
         osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(950, now);
-        osc.frequency.exponentialRampToValueAtTime(180, now + 0.35);
-        gain.gain.setValueAtTime(0.22, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.45);
+        gain.gain.setValueAtTime(0.24, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
         osc.start(now);
-        osc.stop(now + 0.4);
-      } else if (type === 'poison') {
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(190, now);
-        osc.frequency.linearRampToValueAtTime(95, now + 0.8);
-        gain.gain.setValueAtTime(0.2, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
-        osc.start(now);
-        osc.stop(now + 0.9);
+        osc.stop(now + 0.5);
+      } else if (type === 'wedding') {
+        // Kraliyet Düğünü Fanfar Melodisi
+        const notes = [
+          { freq: 523.25, time: 0.0, dur: 0.22 },
+          { freq: 659.25, time: 0.22, dur: 0.22 },
+          { freq: 783.99, time: 0.44, dur: 0.25 },
+          { freq: 1046.50, time: 0.70, dur: 0.55 },
+          { freq: 783.99, time: 1.28, dur: 0.25 },
+          { freq: 1046.50, time: 1.55, dur: 0.85 }
+        ];
+        notes.forEach((n) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n.freq, now + n.time);
+          gain.gain.setValueAtTime(0.16, now + n.time);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.time + n.dur);
+          osc.start(now + n.time);
+          osc.stop(now + n.time + n.dur + 0.05);
+        });
       }
     }
 
@@ -442,7 +539,7 @@
     });
 
     /* =========================================================
-       2. KARAKTER SVG PORTRELERİ (ALYA, BURAK, TONY)
+       2. KARAKTER PORTRELERİ
        ========================================================= */
     const CHARACTERS = {
       alya: {
@@ -450,21 +547,14 @@
         color: '#f5c96b',
         svg: `
           <svg viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Uzun Altın Saçlar -->
             <path d="M40 70 C25 110, 28 165, 45 190 L115 190 C132 165, 135 110, 120 70 Z" fill="#92400e"/>
-            <!-- Kraliyet Elbisesi -->
             <path d="M48 135 L112 135 L130 198 L30 198 Z" fill="#be185d"/>
             <path d="M65 135 L80 165 L95 135 Z" fill="#fbcfe8"/>
-            <!-- Yüz -->
             <ellipse cx="80" cy="82" rx="28" ry="34" fill="#fde68a"/>
-            <!-- Kahküller -->
             <path d="M52 72 Q80 42 108 72 Q95 55 80 62 Q65 55 52 72 Z" fill="#b45309"/>
-            <!-- Gözler -->
             <circle cx="70" cy="82" r="3.5" fill="#1e1b4b"/>
             <circle cx="90" cy="82" r="3.5" fill="#1e1b4b"/>
-            <!-- Gülümseme -->
             <path d="M74 97 Q80 103 86 97" stroke="#be123c" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Altın Taç -->
             <path d="M56 50 L62 30 L72 44 L80 24 L88 44 L98 30 L104 50 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
           </svg>`
       },
@@ -473,21 +563,14 @@
         color: '#38bdf8',
         svg: `
           <svg viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Pelerin -->
             <path d="M35 130 L125 130 L142 198 L18 198 Z" fill="#0369a1"/>
-            <!-- Zırh Gövde -->
             <rect x="52" y="128" width="56" height="70" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
             <path d="M80 132 L80 195" stroke="#38bdf8" stroke-width="2"/>
-            <!-- Yüz -->
             <ellipse cx="80" cy="80" rx="27" ry="33" fill="#fed7aa"/>
-            <!-- Saçlar -->
             <path d="M52 74 C50 42, 110 42, 108 74 C100 56, 60 56, 52 74 Z" fill="#0f172a"/>
-            <!-- Gözler -->
             <circle cx="70" cy="80" r="3.5" fill="#0f172a"/>
             <circle cx="90" cy="80" r="3.5" fill="#0f172a"/>
-            <!-- Kararlı İfade -->
-            <path d="M73 96 L87 96" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Kılıç Kabzası -->
+            <path d="M73 96 Q80 101 87 96" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
             <rect x="122" y="95" width="6" height="85" rx="2" fill="#e2e8f0"/>
             <rect x="112" y="145" width="26" height="6" rx="2" fill="#f59e0b"/>
           </svg>`
@@ -497,155 +580,325 @@
         color: '#c084fc',
         svg: `
           <svg viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Karanlık Pelerin -->
             <path d="M36 128 L124 128 L138 198 L22 198 Z" fill="#2e1065"/>
             <path d="M54 130 L80 175 L106 130 Z" fill="#581c87"/>
-            <!-- Yüz -->
             <ellipse cx="80" cy="80" rx="26" ry="33" fill="#f3e8ff"/>
-            <!-- Geriye Taranmış Saç -->
             <path d="M53 72 C52 40, 108 40, 107 72 L102 58 L80 52 L58 58 Z" fill="#18181b"/>
-            <!-- Keskin Kaşlar ve Gözler -->
             <path d="M63 74 L74 77" stroke="#18181b" stroke-width="2.5"/>
             <path d="M97 74 L86 77" stroke="#18181b" stroke-width="2.5"/>
             <circle cx="70" cy="81" r="3" fill="#7e22ce"/>
             <circle cx="90" cy="81" r="3" fill="#7e22ce"/>
-            <!-- Manipülatif Yarım Gülüş -->
             <path d="M73 96 Q82 101 89 93" stroke="#581c87" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Zehir Kadehi -->
             <path d="M115 135 L133 135 L128 152 L120 152 Z" fill="#10b981"/>
             <rect x="123" y="152" width="2" height="16" fill="#cbd5e1"/>
+          </svg>`
+      },
+      sinem: {
+        name: 'Prenses Sinem (Küçük Kardeş)',
+        color: '#f472b6',
+        isSmall: true,
+        svg: `
+          <svg viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M44 75 C32 108, 35 155, 48 180 L112 180 C125 155, 128 108, 116 75 Z" fill="#78350f"/>
+            <path d="M50 136 L110 136 L124 198 L36 198 Z" fill="#ec4899"/>
+            <ellipse cx="80" cy="85" rx="25" ry="30" fill="#fde68a"/>
+            <path d="M55 76 Q80 48 105 76 Q92 60 80 66 Q68 60 55 76 Z" fill="#92400e"/>
+            <circle cx="71" cy="85" r="3.2" fill="#1e1b4b"/>
+            <circle cx="89" cy="85" r="3.2" fill="#1e1b4b"/>
+            <path d="M74 98 Q80 104 86 98" stroke="#be123c" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M62 56 L68 42 L75 52 L80 38 L85 52 L92 42 L98 56 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
+          </svg>`
+      },
+      fero: {
+        name: 'Lord Fero (Burak’ın Dostu)',
+        color: '#34d399',
+        svg: `
+          <svg viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M38 130 L122 130 L138 198 L22 198 Z" fill="#065f46"/>
+            <rect x="54" y="128" width="52" height="70" rx="10" fill="#1f2937" stroke="#34d399" stroke-width="2"/>
+            <ellipse cx="80" cy="80" rx="26" ry="32" fill="#fed7aa"/>
+            <path d="M53 74 C52 44, 108 44, 107 74 C98 58, 62 58, 53 74 Z" fill="#27272a"/>
+            <circle cx="71" cy="80" r="3.3" fill="#0f172a"/>
+            <circle cx="89" cy="80" r="3.3" fill="#0f172a"/>
+            <path d="M73 96 Q80 102 87 96" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/>
           </svg>`
       }
     };
 
     /* =========================================================
-       3. DALLANAN HİKAYE AĞACI (UZUN QUIZ SENARYOSU)
+       3. MANTIKSAL OLARAK DÜZELTİLMİŞ HİKAYE AĞACI
+       - Burak ölürse -> Kraliyet Yası (Evlilik olmaz!)
+       - Burak Tony'yi alt edip hayatta kalırsa -> Çifte Kraliyet Düğünü!
+       - Tony yolu seçilirse -> Alya zehirlenir, Burak oyunu çözer, ikisinin kellesini uçurur & sülalesini sürgün eder!
        ========================================================= */
     const STORY_NODES = {
       start: {
-        chapter: 'GİRİŞ • AY IŞIĞI BALOSU',
-        title: 'Kaderin İki Yüzü',
-        text: 'Aurelia Krallığı’nın en görkemli gecesinde, Prenses Alya taht salonunun balkonunda serin rüzgârı dinlemektedir. Yanına iki farklı adam yaklaşır: Çocukluk dostu ve sadık komutan Prens Burak ile saraya yeni gelen gizemli diplomat Tony. Bu gece verilecek kararlar Alya’nın kaderini belirleyecektir.',
-        chars: ['alya', 'burak', 'tony'],
+        chapter: 'GİRİŞ • AURELİA TAHT SALONU',
+        title: 'Aşk, İhanet ve Kılıçların Gölgesi',
+        text: 'Prens Burak, çocukluğundan beri Prenses Alya’ya delicesine âşıktır ve onu canı pahasına korumaya yeminlidir. Ancak saraya yeni gelen gizemli Lord Tony, Alya’nın aklını çelmek için karanlık bir oyun kurmaktadır. Yanlarında Alya’nın boyu küçük kız kardeşi Prenses Sinem ve Burak’ın en yakın dostu Lord Fero da vardır. Verilecek her karar tüm hanedanın kaderini belirleyecek.',
+        chars: ['alya', 'burak', 'tony', 'sinem', 'fero'],
         bg: 'radial-gradient(circle at 50% 20%, #1e1338 0%, #090612 75%)',
         isIntro: true
       },
       s1: {
-        chapter: 'BÖLÜM 1 • İLK DANS',
-        title: 'Balkondaki İki Davet',
-        text: 'Müzik yükselirken Prens Burak elini uzatır: "Alya, kuzey sınırından gelen karanlık haberler var. Seni korumak için bu gece yanımda kalmalısın." Aynı anda Tony kadife sesiyle araya girer: "Korkularla geceyi zehirlemeyelim Prenses. Gelin, size sarayın gizli bahçesindeki yıldız çiçeklerini göstereyim."',
+        chapter: 'BÖLÜM 1 • BALO GECESİ',
+        title: 'İki Farklı Bakış',
+        text: 'Kraliyet balosunda Prens Burak, gözlerinde derin bir aşkla Alya’ya yaklaşır: "Alya, bu gece sadece dans için değil, kalbimi sana açmak için buradayım. Ama Tony’ye dikkat et, gözlerinde zehirli bir hırs var." O sırada Tony elinde iki kadehle yanınıza süzülür: "Prenses, sıkıcı savaş hikâyelerini bırakıp benimle yıldızları izlemeye ne dersiniz?"',
         chars: ['alya', 'burak', 'tony'],
         bg: 'radial-gradient(circle at 50% 20%, #1e1b4b 0%, #090612 75%)',
         choices: [
-          { tag: 'Seçenek A • Mantık ve Güven', text: 'Prens Burak’ın elini tut ve kuzey sınırındaki tehlikeyi dinle.', next: 's2_burak', burak: 1, tony: 0 },
-          { tag: 'Seçenek B • Merak ve Cazibe', text: 'Tony’nin gizemli davetini kabul edip gizli bahçeye yürü.', next: 's2_tony', burak: 0, tony: 1 }
+          { tag: 'Seçenek A • Burak’ın Kalbine Kulak Ver', text: 'Prens Burak’ın elini tut ve onun samimi uyarılarını dinle.', next: 's2_burak', burak: 1, tony: 0 },
+          { tag: 'Seçenek B • Tony’nin Cazibesine Kapıl', text: 'Tony’nin kadehini al ve balkonun karanlık köşesine yürü.', next: 's2_tony', burak: 0, tony: 1 }
         ]
       },
       s2_burak: {
-        chapter: 'BÖLÜM 2 • KUZEYİN GÖLGESİ',
-        title: 'Burak’ın Uyarısı',
-        text: 'Burak seni şövalye muhafızlarının görebileceği aydınlık revaka götürür. "Tony’nin geçmişi silik, Alya. Kraliyet arşivlerinde ailesine dair tek bir kayıt bile yok. Gözleri senin tacında ve kalbinde." Tam o sırada Tony uzaktan kadehini kaldırıp size gülümser.',
-        chars: ['alya', 'burak'],
+        chapter: 'BÖLÜM 2 • SADIK DOSTLAR',
+        title: 'Fero ve Sinem’in Gözlemi',
+        text: 'Burak ile birlikte bahçe girişine geçtiğinizde Burak’ın dostu Lord Fero ve Alya’nın küçük kız kardeşi Sinem yanınıza gelir. Sinem fısıldar: "Abla, Tony’nin adamları gizlice fısıldaşırken duydum, asıl hedefleri taht!" Fero da kılıcının kabzasını sıkar: "Burak, dostum; bu adam saraya barış için gelmedi."',
+        chars: ['alya', 'burak', 'sinem', 'fero'],
         bg: 'radial-gradient(circle at 30% 20%, #0c4a6e 0%, #090612 75%)',
         choices: [
-          { tag: 'Seçenek A • Tedbir', text: 'Burak’a hak ver ve muhafız sayısını artırmasını emret.', next: 's3_loyal', burak: 2, tony: 0 },
-          { tag: 'Seçenek B • Şüphe', text: 'Burak’ın kıskançlık yaptığını düşün ve Tony ile yüzleşmeye git.', next: 's3_doubt', burak: 0, tony: 1 }
+          { tag: 'Seçenek A • Birlik Ol', text: 'Burak, Fero ve Sinem’e güven; saray muhafızlarını alarma geçir.', next: 's3_burak_trust', burak: 2, tony: 0 },
+          { tag: 'Seçenek B • Şüpheye Düş', text: 'Bunların abartı olduğunu düşün ve Tony ile gizlice konuşmaya git.', next: 's3_crossroad', burak: 0, tony: 1 }
         ]
       },
       s2_tony: {
-        chapter: 'BÖLÜM 2 • ZEHİRLİ İLTİFATLAR',
-        title: 'Ay Bahçesindeki Fısıltı',
-        text: 'Tony, ay ışığında parlayan mor bir çiçeği koparıp Alya’nın saçına takar. "Burak seni sadece korunması gereken zayıf bir cam bebek gibi görüyor Alya. Oysa ben sendeki gerçek kraliçe gücünü görüyorum." Kalbin hızla atmaya başlar; sözleri büyüleyici bir sis gibi zihnini sarar.',
+        chapter: 'BÖLÜM 2 • ZEHİRLİ FISILTILAR',
+        title: 'Karanlık İttifakın Tohumları',
+        text: 'Tony, Alya’nın kulağına eğilir: "Burak sana âşık olduğunu söylüyor ama aslında sadece tahtını kontrol etmek istiyor. Benimle olursan kimseye hesap vermezsin Alya." Tony’nin manipülatif sözleri Alya’nın zihnini bulandırır; kalbi Burak’a karşı soğumaya, Tony’ye karşı tehlikeli bir tutkuyla yanmaya başlar.',
         chars: ['alya', 'tony'],
         bg: 'radial-gradient(circle at 70% 20%, #3b0764 0%, #090612 75%)',
         choices: [
-          { tag: 'Seçenek A • Uyanış', text: 'Bu aşırı övgülerden şüphelen ve Burak’ın yanına dön.', next: 's3_doubt', burak: 1, tony: 0 },
-          { tag: 'Seçenek B • Teslimiyet', text: 'Tony’nin sözlerine kapıl ve ona sarayın gizli geçitlerini anlat.', next: 's3_manipulated', burak: 0, tony: 2 }
+          { tag: 'Seçenek A • İçgüdülerini Dinle', text: 'Tony’nin Burak’a attığı iftiradan rahatsız ol ve geri çekil.', next: 's3_crossroad', burak: 1, tony: 0 },
+          { tag: 'Seçenek B • Manipülasyona Yenil', text: 'Tony’ye inan ve Burak’ı saraydan uzaklaştırmak için plan yap.', next: 's3_tony_plot', burak: 0, tony: 2 }
         ]
       },
-      s3_loyal: {
-        chapter: 'BÖLÜM 3 • KALE SURU',
-        title: 'Sadakatin Sınavı',
-        text: 'Gece yarısı yaklaşırken sarayda elektrikler kesilir ve meşaleler birer birer söner. Prens Burak kılıcını çekip önüne geçer: "Tuzak kuruldu! Seni gizli sığınağa götürmeliyim." Ancak koridorun ucunda Tony belirir: "Burak seni hapsedip tahta el koyacak Alya, bana gel!"',
-        chars: ['burak', 'alya', 'tony'],
+      s3_burak_trust: {
+        chapter: 'BÖLÜM 3 • KIZIL GECE',
+        title: 'Aşkın İtirafı',
+        text: 'Ay ışığı altında Prens Burak ilk kez duygularını gizlemez: "Alya, çocukluğumuzdan beri tek dileğim senin gülüşünü korumaktı. Eğer bu karanlık geceyi atlatırsak, benimle evlenir misin?" O sırada Lord Fero da küçük prenses Sinem’e dönüp gülümser: "Görünüşe göre yakında sarayda çifte düğün olacak."',
+        chars: ['burak', 'alya', 'sinem', 'fero'],
         bg: 'radial-gradient(circle at 30% 20%, #1e3a8a 0%, #090612 75%)',
         choices: [
-          { tag: 'Seçenek A • Sarsılmaz Güven', text: 'Gözünü bile kırpmadan Prens Burak’ın arkasında dur.', next: 's4_hero_path', burak: 2, tony: 0 },
-          { tag: 'Seçenek B • Son Anda Tereddüt', text: 'Tony’nin yalanına inanıp Burak’ın elini bırak.', next: 's4_trap_path', burak: 0, tony: 2 }
+          { tag: 'Seçenek A • Evet de', text: 'Burak’ın aşkını kabul et ve elini sımsıkı tut.', next: 's4_burak_path', burak: 2, tony: 0 },
+          { tag: 'Seçenek B • Tereddüt Et', text: 'Zihnini kemiren şüphelerle Tony’nin odasına gidip son kez konuş.', next: 's3_crossroad', burak: 0, tony: 1 }
         ]
       },
-      s3_doubt: {
+      s3_crossroad: {
         chapter: 'BÖLÜM 3 • İKİ ATEŞ ARASINDA',
-        title: 'Maskeler Düşüyor',
-        text: 'Kütüphane salonunda Tony ile karşılaşırsın. Tony elindeki yakut kadehi uzatır: "Alya, bu gece benimle kaçarsan tüm krallıklar önümüzde diz çöker." Tam elini uzatacakken kapı savrulur ve Prens Burak nefes nefese içeri girer: "Sakın o kadehi alma Alya, o bir suikastçı!"',
-        chars: ['alya', 'tony', 'burak'],
+        title: 'Kütüphanedeki Pusu',
+        text: 'Kraliyet kütüphanesinde Tony, Alya’nın önünü keser: "Seçimini yap Alya! Ya benimle yeni bir düzen kurarsın ya da Burak’ın gölgesinde ezilirsin." Tam o anda kapı kırılır ve Prens Burak içeri dalar: "Alya, ondan uzak dur! O bir hain!"',
+        chars: ['tony', 'alya', 'burak'],
         bg: 'radial-gradient(circle at 50% 20%, #311042 0%, #090612 75%)',
         choices: [
-          { tag: 'Seçenek A • Gerçeği Gör', text: 'Kadehi yere fırlat ve Prens Burak’ın yanına koş.', next: 's4_hero_path', burak: 2, tony: 0 },
-          { tag: 'Seçenek B • Büyülenmiş Kalp', text: 'Burak’ı reddet ve Tony’nin uzattığı kadehi kabul et.', next: 's4_trap_path', burak: 0, tony: 2 }
+          { tag: 'Seçenek A • Burak’ın Yanına Koş', text: 'Tony’yi itip Prens Burak’ın arkasına sığın.', next: 's4_burak_path', burak: 2, tony: 0 },
+          { tag: 'Seçenek B • Tony’nin Elini Tut', text: 'Burak’ı reddet ve Tony’nin yanında saf tut.', next: 's3_tony_plot', burak: 0, tony: 2 }
         ]
       },
-      s3_manipulated: {
-        chapter: 'BÖLÜM 3 • KARANLIK YEMİN',
-        title: 'Aşkın Kör Ettiği Gözler',
-        text: 'Tony’nin tatlı sözleri Alya’yı tamamen etkisi altına almıştır. Ona aşık olduğunu düşünen Alya, muhafızları odasından uzaklaştırır. Tony, Alya’nın ellerini tutup alnından öper: "Artık tamamen benimsin sevgilim. Şimdi sonsuz uykumuz için şu iksiri paylaşalım."',
-        chars: ['alya', 'tony'],
+      s3_tony_plot: {
+        chapter: 'BÖLÜM 3 • KİRLİ KUMPAS',
+        title: 'Burak’tan Kurtulma Planı',
+        text: 'Tony’nin büyüsüne tamamen kapılan Alya, artık gözü dönmüş bir şekilde Tony ile işbirliği yapar. İkisinin ortak gizli planı şudur: Prens Burak’ı kuzey sınırında pusuya düşürüp ortadan kaldırmak ve tahta tek başlarına oturmak! Tony kadehleri doldururken alaycı bir gülümsemeyle Alya’ya bakar.',
+        chars: ['tony', 'alya'],
         bg: 'radial-gradient(circle at 70% 20%, #4c0519 0%, #090612 75%)',
         choices: [
-          { tag: 'Seçenek A • Son Şans', text: 'Kadehteki garip kokuyu fark edip yardım çığlığı at!', next: 's4_hero_path', burak: 1, tony: 0 },
-          { tag: 'Seçenek B • Kör İtaat', text: 'Tony’nin gözlerine bakarak zehirli kadehi son damlasına kadar iç.', next: 'ending_tony_poison', burak: 0, tony: 3 }
+          { tag: 'Seçenek A • Son Anda Pişman Ol', text: 'Bu ihanete dayanamayıp kadehi dök ve Burak’a gerçeği itiraf et.', next: 's4_burak_path', burak: 1, tony: 0 },
+          { tag: 'Seçenek B • İhaneti Sürdür', text: 'Tony ile kadeh tokuştur ve zehirli şarabı iç.', next: 's4_tony_betrayal', burak: 0, tony: 3 }
         ]
       },
-      s4_trap_path: {
-        chapter: 'BÖLÜM 4 • SON PERDE',
-        title: 'Karanlık Kulede Son Karar',
-        text: 'Tony seni kulenin tepesine çıkarır. Yüzündeki nazik gülümseme yerini buz gibi bir nefret ifadesine bırakır: "Senin gibi saf bir prensesi aşık etmek ne kadar da kolaydı..." Elindeki zehir şişesini dudaklarına yaklaştırırken merdivenlerden Burak’ın ayak sesleri duyulur.',
-        chars: ['alya', 'tony'],
-        bg: 'radial-gradient(circle at 70% 20%, #450a0a 0%, #090612 75%)',
-        choices: [
-          { tag: 'Seçenek A • Direniş', text: 'Tony’yi itip "Burak, yardım et!" diye haykır.', next: 's4_hero_path', burak: 1, tony: 0 },
-          { tag: 'Seçenek B • Teslim Oluş', text: 'Kalbin kırık halde direnmeyi bırak ve Tony’nin zehrini iç.', next: 'ending_tony_poison', burak: 0, tony: 3 }
-        ]
-      },
-      s4_hero_path: {
-        chapter: 'BÖLÜM 4 • ÇELİK VE SADAKAT',
-        title: 'Ölümcül Hamle',
-        text: 'Planının bozulduğunu anlayan Tony, pelerininin altından kara bir suikast kılıcı çeker! Gözleri öfkeyle parlayarak doğrudan Prenses Alya’nın kalbine doğru atılır. Mesafe çok kısadır, kaçacak hiçbir yer kalmamıştır. Son anda kimin adına sesleneceksin?',
+      s4_burak_path: {
+        chapter: 'BÖLÜM 4 • ÇELİĞİN PARILTISI',
+        title: 'Tony’nin Son Saldırısı',
+        text: 'Planının suya düştüğünü gören Tony öfkeden deliye döner. Uzun suikast kılıcını çekip yıldırım hızıyla Prenses Alya’nın kalbine doğru savurur! Mesafe çok kısadır; bu ölümcül darbede Burak’ın nasıl hamle yapacağı her şeyi belirleyecek:',
         chars: ['tony', 'alya', 'burak'],
         bg: 'radial-gradient(circle at 50% 20%, #1e1b4b 0%, #090612 75%)',
         choices: [
-          { tag: 'Seçenek A • Kadere Teslim', text: 'Gözlerini kapat ve Tony’nin merhamet etmesini bekle.', next: 'ending_tony_poison', burak: 0, tony: 2 },
-          { tag: 'Seçenek B • Kahramanın Çağrısı', text: '"BURAK!" diye haykır ve ona güven!', next: 'ending_burak_save', burak: 3, tony: 0 }
+          { tag: 'Seçenek A • Göğsünü Siper Et (Burak Ölür)', text: 'Kılıcı savuşturmaya vakit yok; Burak ortaya atlayıp kılıcı kendi göğsüne alsın ve Alya uğruna ölsün!', next: 'ending_burak_sacrifice', burak: 2, tony: 0 },
+          { tag: 'Seçenek B • Kılıçla Karşıla ve Hayatta Kal (Düğün Yolu)', text: 'Burak ve dostu Fero kılıçlarıyla Tony’nin darbesini durdurup onu alt etsin!', next: 'ending_royal_wedding', burak: 3, tony: 0 }
         ]
       },
-      /* =========================================================
-         FİNAL 1: TONY SEÇİLİRSE (MANİPÜLASYON & ZEHİR SONU)
-         ========================================================= */
-      ending_tony_poison: {
-        chapter: 'KARANLIK SON • ZEHİRLİ AŞK',
-        title: 'Tony’nin İhaneti ve Zehirli Kadeh',
-        text: 'Tony, aşık edip tamamen manipüle ettiği Prenses Alya’nın dudaklarına zehirli kadehi dayadı. Alya son nefesinde Tony’nin gözlerindeki soğuk zaferi gördü. Zehir damarlarına yayılırken taht salonunun mermerlerine yığıldı ve Aurelia’nın son varisi karanlığa yenik düştü...',
+      s4_tony_betrayal: {
+        chapter: 'BÖLÜM 4 • İHANETİN BEDELİ',
+        title: 'Zehirli Kadeh ve Ortaya Çıkan Gerçek',
+        text: 'Tony, işi bittikten sonra tahtı kimseyle paylaşmamak için Alya’nın kadehine ölümcül zehri koymuştur. Alya kanlar içinde yere yığılırken Tony kahkaha atar: "Sen sadece Burak’tan kurtulmak için kullandığım bir piyondun!" Ancak Prens Burak ve dostu Lord Fero tüm izleri sürmektedir...',
         chars: ['tony', 'alya'],
-        bg: 'radial-gradient(circle at 50% 20%, #450a0a 0%, #050208 85%)',
-        endingType: 'bad',
-        effect: 'poison'
+        bg: 'radial-gradient(circle at 70% 20%, #450a0a 0%, #090612 75%)',
+        choices: [
+          { tag: 'Seçenek A • Burak’ın Gazabı', text: 'Burak tüm kumpası çözsün ve adaleti kılıcıyla sağlasın!', next: 'ending_burak_vengeance', burak: 0, tony: 3 },
+          { tag: 'Seçenek B • Halkın Önünde İbret', text: 'İhanetin bedelinin tüm krallığa ibret olmasını izle!', next: 'ending_burak_vengeance', burak: 0, tony: 3 }
+        ]
       },
+
       /* =========================================================
-         FİNAL 2: BURAK SEÇİLİRSE (KILIÇ ENGELLEME & KURTULUŞ)
+         FİNAL 1: TONY YOLU -> ALYA ÖLÜR, BURAK OYUNU ÇÖZER, İKİSİNİN KELLESİNİ UÇURUR & SÜLALESİNİ SÜRGÜN EDER
          ========================================================= */
-      ending_burak_save: {
-        chapter: 'DESTANSI SON • KALKAN VE KILIÇ',
-        title: 'Burak’ın Kılıcı Kaderi Değiştirdi!',
-        text: 'Tony, kılıcını Prenses Alya’ya tam saplayacakken Prens Burak şimşek hızıyla önüne atıldı! Çelik çeliğe çarptı ve kıvılcımlar salonu aydınlattı. Burak tek hamlede Tony’yi silahsız bırakıp diz çöktürdü. Alya’yı kollarına alarak: "Ben hayattayken sana kimse dokunamaz" dedi.',
-        chars: ['burak', 'alya'],
-        bg: 'radial-gradient(circle at 50% 20%, #0c4a6e 0%, #090612 80%)',
-        endingType: 'good',
+      ending_burak_vengeance: {
+        chapter: 'KARANLIK İNTİKAM SONU • İBRET-İ ALEM',
+        title: 'Prens Burak’a Yanlış Yapılmaz!',
+        text: 'Tony’nin zehriyle Alya can verir. İntikam yemini eden Prens Burak, Tony’yi yakaladığında korkunç gerçeği ortaya çıkarır: Her şey başından beri bir oyundur; Alya ve Tony’nin asıl amacı Prens Burak’tan kurtulmaktır! Öfkesi dağları titreten Burak, meydanda halkın gözü önünde hem hain Tony’nin hem de ihanet eden Alya’nın kellesini uçurur! "Prens Burak’a yanlış yapmanın bedeli budur!" diyerek tüm halka ibret verir ve Alya’nın bütün sülalesini şehirden dışarı sürgün eder.',
+        chars: ['burak', 'fero', 'tony', 'alya'],
+        bg: 'radial-gradient(circle at 50% 20%, #7f1d1d 0%, #050208 85%)',
+        endingType: 'vengeance',
+        effect: 'vengeance'
+      },
+
+      /* =========================================================
+         FİNAL 2: BURAK ALYA'YA AŞIKTIR, TAM SAPLAYACAKKEN ORTAYA ATLAR VE ÖLÜR (EVLİLİK YOK, YAS VAR)
+         ========================================================= */
+      ending_burak_sacrifice: {
+        chapter: 'TRAJİK FEDAKÂRLIK SONU • SONSUZ YAS',
+        title: 'Aşkı Uğruna Can Veren Prens',
+        text: 'Tony, kılıcını Prenses Alya’nın kalbine tam saplayacakken Alya’ya delicesine âşık olan Prens Burak bir an bile düşünmeden ortaya atladı! Kılıç doğrudan Burak’ın göğsüne saplandı. Lord Fero tek darbeyle Tony’yi yere serdi ama artık çok geçti. Burak, Alya’nın kollarında son nefesini verdi: "Sen yaşadığın sürece... benim ölümüm bir zaferdir Alya..." Büyük aşk yarım kaldı; Aurelia Krallığı kahraman prensinin arkasından ömür boyu yas tuttu.',
+        chars: ['alya', 'burak'],
+        bg: 'radial-gradient(circle at 50% 20%, #3b0764 0%, #090612 85%)',
+        endingType: 'sacrifice',
         effect: 'sword'
+      },
+
+      /* =========================================================
+         FİNAL 3: BURAK HAYATTA KALIR -> ÇİFTE KRALİYET DÜĞÜNÜ + ANİMASYON GÖSTERİSİ
+         ========================================================= */
+      ending_royal_wedding: {
+        chapter: 'MUTLU KRALİYET SONU • ÇİFTE DÜĞÜN ŞÖLENİ',
+        title: 'Aurelia’da Çifte Düğün Gösterisi!',
+        text: 'Prens Burak, Tony’nin kılıcını çelikle karşılayıp haini zindana attırdı ve sağ salim sevdiğine kavuştu! Kırk gün kırk gece süren havai fişekler ve altın konfetiler altında Prenses Alya ile Prens Burak evlendi! Aynı gece mutluluk ikiye katlandı: Alya’nın boyu küçük kız kardeşi Prenses Sinem ile Burak’ın en yakın dostu Lord Fero da evlenerek iki hanedanı sonsuza dek birleştirdi.',
+        chars: ['burak', 'alya', 'sinem', 'fero'],
+        bg: 'radial-gradient(circle at 50% 20%, #78350f 0%, #090612 80%)',
+        endingType: 'wedding',
+        effect: 'wedding'
       }
     };
 
     /* =========================================================
-       4. OYUN MOTORU VE SAHNE GEÇİŞLERİ
+       4. DÜĞÜN HAVAİ FİŞEK & KONFETİ GÖSTERİSİ MOTORU
+       ========================================================= */
+    const celebCanvas = document.getElementById('celebration-canvas');
+    const cCtx = celebCanvas.getContext('2d');
+    let celebActive = false;
+    let confettiPieces = [];
+    let fireworks = [];
+    let heartInterval = null;
+
+    function resizeCelebCanvas() {
+      celebCanvas.width = window.innerWidth;
+      celebCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCelebCanvas);
+    resizeCelebCanvas();
+
+    function spawnFirework() {
+      const cx = Math.random() * celebCanvas.width * 0.8 + celebCanvas.width * 0.1;
+      const cy = Math.random() * celebCanvas.height * 0.45 + 60;
+      const colors = ['#facc15', '#f472b6', '#38bdf8', '#a855f7', '#ffffff', '#34d399'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42;
+        const speed = Math.random() * 4.5 + 1.8;
+        fireworks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: color,
+          size: Math.random() * 3 + 1.5
+        });
+      }
+    }
+
+    function startWeddingCelebration() {
+      celebActive = true;
+      confettiPieces = [];
+      fireworks = [];
+
+      const colors = ['#f5c96b', '#f472b6', '#38bdf8', '#fde047', '#ffffff', '#fb7185'];
+      for (let i = 0; i < 120; i++) {
+        confettiPieces.push({
+          x: Math.random() * celebCanvas.width,
+          y: Math.random() * celebCanvas.height - celebCanvas.height,
+          w: Math.random() * 9 + 5,
+          h: Math.random() * 5 + 3,
+          vy: Math.random() * 2.5 + 1.5,
+          vx: Math.random() * 2 - 1,
+          rot: Math.random() * 360,
+          vRot: Math.random() * 6 - 3,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+
+      spawnFirework();
+      setTimeout(spawnFirework, 450);
+      setTimeout(spawnFirework, 950);
+      setTimeout(spawnFirework, 1500);
+
+      // Sahne içinde uçuşan kalpler
+      if (heartInterval) clearInterval(heartInterval);
+      heartInterval = setInterval(() => {
+        if (!celebActive) return;
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        const icons = ['💖', '💍', '✨', '👑', '💕'];
+        heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+        heart.style.left = (Math.random() * 84 + 8) + '%';
+        stageVisual.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }, 380);
+    }
+
+    function stopWeddingCelebration() {
+      celebActive = false;
+      confettiPieces = [];
+      fireworks = [];
+      if (heartInterval) clearInterval(heartInterval);
+      cCtx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+    }
+
+    function animateCelebration() {
+      cCtx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+      if (celebActive) {
+        // Konfetiler
+        confettiPieces.forEach((c) => {
+          c.y += c.vy;
+          c.x += c.vx;
+          c.rot += c.vRot;
+          if (c.y > celebCanvas.height) {
+            c.y = -15;
+            c.x = Math.random() * celebCanvas.width;
+          }
+          cCtx.save();
+          cCtx.translate(c.x, c.y);
+          cCtx.rotate((c.rot * Math.PI) / 180);
+          cCtx.fillStyle = c.color;
+          cCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          cCtx.restore();
+        });
+
+        // Havai Fişek Kıvılcımları
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+          const f = fireworks[i];
+          f.x += f.vx;
+          f.y += f.vy;
+          f.vy += 0.05; // yerçekimi
+          f.alpha -= 0.016;
+          if (f.alpha <= 0) {
+            fireworks.splice(i, 1);
+            continue;
+          }
+          cCtx.globalAlpha = f.alpha;
+          cCtx.beginPath();
+          cCtx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
+          cCtx.fillStyle = f.color;
+          cCtx.fill();
+          cCtx.globalAlpha = 1;
+        }
+      }
+      requestAnimationFrame(animateCelebration);
+    }
+    animateCelebration();
+
+    /* =========================================================
+       5. OYUN MOTORU VE SAHNE GEÇİŞLERİ
        ========================================================= */
     let burakScore = 0;
     let tonyScore = 0;
@@ -661,24 +914,24 @@
     const flashOverlay = document.getElementById('flash-overlay');
 
     function triggerScreenEffect(effect) {
-      if (effect === 'sword') {
-        playSound('sword');
+      stopWeddingCelebration();
+      if (effect === 'sword' || effect === 'vengeance') {
+        playSound(effect);
         sceneCard.classList.add('shake');
-        flashOverlay.style.background = 'rgba(56, 189, 248, 0.45)';
+        flashOverlay.style.background = 'rgba(239, 68, 68, 0.48)';
         flashOverlay.style.opacity = '1';
         setTimeout(() => {
           flashOverlay.style.opacity = '0';
           sceneCard.classList.remove('shake');
-        }, 450);
-      } else if (effect === 'poison') {
-        playSound('poison');
-        sceneCard.classList.add('shake');
-        flashOverlay.style.background = 'rgba(16, 185, 129, 0.35)';
+        }, 500);
+      } else if (effect === 'wedding') {
+        playSound('wedding');
+        flashOverlay.style.background = 'rgba(245, 201, 107, 0.42)';
         flashOverlay.style.opacity = '1';
         setTimeout(() => {
           flashOverlay.style.opacity = '0';
-          sceneCard.classList.remove('shake');
-        }, 650);
+        }, 600);
+        startWeddingCelebration();
       } else {
         playSound('click');
       }
@@ -697,27 +950,45 @@
         document.getElementById('burak-score').textContent = burakScore;
         document.getElementById('tony-score').textContent = tonyScore;
 
-        // Görsel sahneyi oluştur
         stageVisual.innerHTML = '';
-        if (node.effect === 'poison') {
+        if (node.effect === 'vengeance') {
           const mist = document.createElement('div');
           mist.className = 'poison-mist';
           stageVisual.appendChild(mist);
-        }
-        if (node.effect === 'sword') {
           const slash = document.createElement('div');
           slash.className = 'sword-clash';
           stageVisual.appendChild(slash);
+        } else if (node.effect === 'sword') {
+          const slash = document.createElement('div');
+          slash.className = 'sword-clash';
+          stageVisual.appendChild(slash);
+        } else if (node.effect === 'wedding') {
+          const arch = document.createElement('div');
+          arch.className = 'wedding-arch';
+          stageVisual.appendChild(arch);
+
+          const ribbon = document.createElement('div');
+          ribbon.className = 'wedding-banner-ribbon';
+          ribbon.textContent = '👑 ALYA & BURAK  •  SİNEM & LORD FERO 💍';
+          stageVisual.appendChild(ribbon);
         }
 
         node.chars.forEach((charKey) => {
           const charData = CHARACTERS[charKey];
           const slot = document.createElement('div');
-          slot.className = 'character-slot';
-          if (node.effect === 'poison' && charKey === 'alya') {
-            slot.style.opacity = '0.45';
-            slot.style.transform = 'rotate(12deg) translateY(18px)';
+          slot.className = 'character-slot'
+            + (charData.isSmall ? ' small-char' : '')
+            + (node.effect === 'wedding' ? ' wedding-dance' : '');
+
+          if (node.effect === 'vengeance' && (charKey === 'tony' || charKey === 'alya')) {
+            slot.style.opacity = '0.32';
+            slot.style.transform = 'rotate(24deg) translateY(28px)';
           }
+          if (node.effect === 'sword' && charKey === 'burak') {
+            slot.style.opacity = '0.42';
+            slot.style.transform = 'rotate(-22deg) translateY(24px)';
+          }
+
           slot.innerHTML = `
             ${charData.svg}
             <span class="char-label" style="color:${charData.color}">${charData.name}</span>
@@ -725,20 +996,20 @@
           stageVisual.appendChild(slot);
         });
 
-        // Final etiketi
         endingTagContainer.innerHTML = '';
-        if (node.endingType === 'bad') {
-          endingTagContainer.innerHTML = `<span class="ending-banner ending-bad">☠️ Kötü Son • Manipülasyon ve Zehir</span>`;
-        } else if (node.endingType === 'good') {
-          endingTagContainer.innerHTML = `<span class="ending-banner ending-good">⚔️ Kahramanlık Sonu • Burak Alya'yı Kurtardı</span>`;
+        if (node.endingType === 'vengeance') {
+          endingTagContainer.innerHTML = `<span class="ending-banner ending-vengeance">⚔️ İbret Sonu • Kelleler Uçuruldu & Sülale Sürgün Edildi</span>`;
+        } else if (node.endingType === 'sacrifice') {
+          endingTagContainer.innerHTML = `<span class="ending-banner ending-sacrifice">💔 Trajik Son • Burak Alya Uğruna Can Verdi (Evlilik Olmadı)</span>`;
+        } else if (node.endingType === 'wedding') {
+          endingTagContainer.innerHTML = `<span class="ending-banner ending-wedding">👑 Mutlu Son • Çifte Kraliyet Düğünü Kutlaması</span>`;
         }
 
-        // Butonları oluştur
         actionArea.innerHTML = '';
         if (node.isIntro) {
           const startBtn = document.createElement('button');
           startBtn.className = 'primary-btn';
-          startBtn.innerHTML = '✨ Hikayeye Başla';
+          startBtn.innerHTML = '✨ Destana Başla';
           startBtn.onclick = () => {
             triggerScreenEffect('click');
             renderScene('s1');
@@ -782,7 +1053,7 @@
     }
 
     /* =========================================================
-       5. ARKA PLAN YILDIZ / TOZ PARÇACIKLARI ANİMASYONU
+       6. ARKA PLAN YILDIZ PARÇACIK ANİMASYONU
        ========================================================= */
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');
@@ -795,7 +1066,7 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 50; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -822,7 +1093,6 @@
     }
     animateParticles();
 
-    // Oyunu başlat
     renderScene('start');
   </script>
 </body>
