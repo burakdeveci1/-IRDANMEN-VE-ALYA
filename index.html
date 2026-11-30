@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaderin İki Yüzü — Prenses Alya'nın Seçimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090612;
+      --bg-card: rgba(18, 13, 33, 0.78);
+      --gold: #f5c96b;
+      --gold-dim: rgba(245, 201, 107, 0.25);
+      --burak-blue: #38bdf8;
+      --tony-purple: #a855f7;
+      --danger-red: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Dinamik Arka Plan ve Parçacıklar */
+    #ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: radial-gradient(circle at 50% 20%, #1e1338 0%, #090612 75%);
+      transition: background 1.2s ease;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Ekran Sarsıntısı ve Parlama Efektleri */
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-8px, 6px); }
+      40% { transform: translate(8px, -6px); }
+      60% { transform: translate(-6px, -4px); }
+      80% { transform: translate(6px, 4px); }
+    }
+
+    .shake {
+      animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    #flash-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Ana Konteyner */
+    .app-container {
+      width: 100%;
+      max-width: 880px;
+      padding: 20px;
+      z-index: 10;
+    }
+
+    /* Üst Bilgi Barı */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 12px 20px;
+      background: rgba(15, 10, 28, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+    }
+
+    .chapter-badge {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+    }
+
+    .stats-group {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .affinity-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+
+    .sound-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Sahne Kartı */
+    .scene-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(245, 201, 107, 0.04);
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .scene-card.fade-out {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    /* Görsel Sahne Alanı (SVG Karakterler + Animasyon) */
+    .stage-visual {
+      width: 100%;
+      height: 230px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(12, 8, 24, 0.8) 0%, rgba(28, 19, 52, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 28px;
+      padding: 0 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .character-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .character-slot svg {
+      width: 145px;
+      height: 185px;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
+      animation: floatChar 3.5s ease-in-out infinite;
+    }
+
+    .character-slot:nth-child(2) svg {
+      animation-delay: 0.8s;
+    }
+
+    @keyframes floatChar {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .char-label {
+      position: absolute;
+      bottom: 10px;
+      background: rgba(9, 6, 18, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* Özel Final Animasyon Efektleri */
+    .poison-mist {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, rgba(168, 85, 247, 0.45) 60%, transparent 100%);
+      animation: pulsePoison 2s infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes pulsePoison {
+      0% { opacity: 0.3; transform: scale(0.95); }
+      100% { opacity: 0.85; transform: scale(1.08); }
+    }
+
+    .sword-clash {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      width: 160px;
+      height: 6px;
+      background: linear-gradient(90deg, transparent, #fff, #38bdf8, transparent);
+      transform: translate(-50%, -50%) rotate(-35deg);
+      box-shadow: 0 0 25px #38bdf8, 0 0 50px #fff;
+      animation: slashAnim 0.6s ease-out forwards;
+    }
+
+    @keyframes slashAnim {
+      0% { width: 0; opacity: 1; }
+      50% { width: 240px; opacity: 1; }
+      100% { width: 220px; opacity: 0.7; }
+    }
+
+    /* Hikaye Metni */
+    .story-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.55rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .story-text {
+      font-size: 1.03rem;
+      line-height: 1.72;
+      color: #e2e8f0;
+      margin-bottom: 28px;
+      min-height: 82px;
+    }
+
+    /* 2 Seçenek Butonları */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 650px) {
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+      .scene-card {
+        padding: 22px;
+      }
+    }
+
+    .choice-btn {
+      background: linear-gradient(145deg, rgba(30, 22, 54, 0.9), rgba(18, 13, 33, 0.95));
+      border: 1px solid rgba(245, 201, 107, 0.3);
+      border-radius: 16px;
+      padding: 18px 20px;
+      text-align: left;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .choice-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 28px rgba(245, 201, 107, 0.16);
+      background: linear-gradient(145deg, rgba(45, 33, 78, 0.95), rgba(24, 17, 44, 0.98));
+    }
+
+    .choice-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .choice-desc {
+      font-size: 0.96rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    /* Başlangıç & Son Ekranı Özel Butonları */
+    .primary-btn {
+      background: linear-gradient(135deg, #f5c96b 0%, #d97706 100%);
+      color: #090612;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 15px 34px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 25px rgba(245, 201, 107, 0.3);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .primary-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 14px 32px rgba(245, 201, 107, 0.45);
+    }
+
+    .ending-banner {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .ending-bad {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .ending-good {
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="ambient-bg"></div>
+  <canvas id="particles"></canvas>
+  <div id="flash-overlay"></div>
+
+  <div class="app-container">
+    <div class="top-bar">
+      <div class="chapter-badge" id="chapter-label">GİRİŞ • KRALİYET BALOSU</div>
+      <div class="stats-group">
+        <div class="affinity-pill" title="Prens Burak'a Güven">
+          <span style="color:#38bdf8;">🛡️ Burak:</span>
+          <strong id="burak-score">0</strong>
+        </div>
+        <div class="affinity-pill" title="Tony'nin Etkisi">
+          <span style="color:#c084fc;">🍷 Tony:</span>
+          <strong id="tony-score">0</strong>
+        </div>
+        <button class="sound-btn" id="sound-toggle">🔊 Ses Açık</button>
+      </div>
+    </div>
+
+    <div class="scene-card" id="scene-card">
+      <div class="stage-visual" id="stage-visual"></div>
+      <div id="ending-tag-container"></div>
+      <h1 class="story-title" id="story-title">Kaderin İki Yüzü</h1>
+      <p class="story-text" id="story-text"></p>
+      <div id="action-area"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. WEB AUDIO API İLE SENTETİK SES EFEKTLERİ
+       ========================================================= */
+    let soundEnabled = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'click') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(780, now + 0.12);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      } else if (type === 'sword') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(950, now);
+        osc.frequency.exponentialRampToValueAtTime(180, now + 0.35);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        osc.start(now);
+        osc.stop(now + 0.4);
+      } else if (type === 'poison') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.linearRampToValueAtTime(95, now + 0.8);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+        osc.start(now);
+        osc.stop(now + 0.9);
+      }
+    }
+
+    document.getElementById('sound-toggle').addEventListener('click', (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? '🔊 Ses Açık' : '🔇 Ses Kapalı';
+    });
+
+    /* =========================================================
+       2. KARAKTER SVG PORTRELERİ (ALYA, BURAK, TONY)
+       ========================================================= */
+    const CHARACTERS = {
+      alya: {
+        name: 'Prenses Alya',
+        color: '#f5c96b',
+        svg: `
+          <svg viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Uzun Altın Saçlar -->
+            <path d="M40 70 C25 110, 28 165, 45 190 L115 190 C132 165, 135 110, 120 70 Z" fill="#92400e"/>
+            <!-- Kraliyet Elbisesi -->
+            <path d="M48 135 L112 135 L130 198 L30 198 Z" fill="#be185d"/>
+            <path d="M65 135 L80 165 L95 135 Z" fill="#fbcfe8"/>
+            <!-- Yüz -->
+            <ellipse cx="80" cy="82" rx="28" ry="34" fill="#fde68a"/>
+            <!-- Kahküller -->
+            <path d="M52 72 Q80 42 108 72 Q95 55 80 62 Q65 55 52 72 Z" fill="#b45309"/>
+            <!-- Gözler -->
+            <circle cx="70" cy="82" r="3.5" fill="#1e1b4b"/>
+            <circle cx="90" cy="82" r="3.5" fill="#1e1b4b"/>
+            <!-- Gülümseme -->
+            <path d="M74 97 Q80 103 86 97" stroke="#be123c" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Altın Taç -->
+            <path d="M56 50 L62 30 L72 44 L80 24 L88 44 L98 30 L104 50 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+          </svg>`
+      },
+      burak: {
+        name: 'Prens Burak',
+        color: '#38bdf8',
+        svg: `
+          <svg viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Pelerin -->
+            <path d="M35 130 L125 130 L142 198 L18 198 Z" fill="#0369a1"/>
+            <!-- Zırh Gövde -->
+            <rect x="52" y="128" width="56" height="70" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <path d="M80 132 L80 195" stroke="#38bdf8" stroke-width="2"/>
+            <!-- Yüz -->
+            <ellipse cx="80" cy="80" rx="27" ry="33" fill="#fed7aa"/>
+            <!-- Saçlar -->
+            <path d="M52 74 C50 42, 110 42, 108 74 C100 56, 60 56, 52 74 Z" fill="#0f172a"/>
+            <!-- Gözler -->
+            <circle cx="70" cy="80" r="3.5" fill="#0f172a"/>
+            <circle cx="90" cy="80" r="3.5" fill="#0f172a"/>
+            <!-- Kararlı İfade -->
+            <path d="M73 96 L87 96" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Kılıç Kabzası -->
+            <rect x="122" y="95" width="6" height="85" rx="2" fill="#e2e8f0"/>
+            <rect x="112" y="145" width="26" height="6" rx="2" fill="#f59e0b"/>
+          </svg>`
+      },
+      tony: {
+        name: 'Lord Tony',
+        color: '#c084fc',
+        svg: `
+          <svg viewBox="0 0 160 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Karanlık Pelerin -->
+            <path d="M36 128 L124 128 L138 198 L22 198 Z" fill="#2e1065"/>
+            <path d="M54 130 L80 175 L106 130 Z" fill="#581c87"/>
+            <!-- Yüz -->
+            <ellipse cx="80" cy="80" rx="26" ry="33" fill="#f3e8ff"/>
+            <!-- Geriye Taranmış Saç -->
+            <path d="M53 72 C52 40, 108 40, 107 72 L102 58 L80 52 L58 58 Z" fill="#18181b"/>
+            <!-- Keskin Kaşlar ve Gözler -->
+            <path d="M63 74 L74 77" stroke="#18181b" stroke-width="2.5"/>
+            <path d="M97 74 L86 77" stroke="#18181b" stroke-width="2.5"/>
+            <circle cx="70" cy="81" r="3" fill="#7e22ce"/>
+            <circle cx="90" cy="81" r="3" fill="#7e22ce"/>
+            <!-- Manipülatif Yarım Gülüş -->
+            <path d="M73 96 Q82 101 89 93" stroke="#581c87" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Zehir Kadehi -->
+            <path d="M115 135 L133 135 L128 152 L120 152 Z" fill="#10b981"/>
+            <rect x="123" y="152" width="2" height="16" fill="#cbd5e1"/>
+          </svg>`
+      }
+    };
+
+    /* =========================================================
+       3. DALLANAN HİKAYE AĞACI (UZUN QUIZ SENARYOSU)
+       ========================================================= */
+    const STORY_NODES = {
+      start: {
+        chapter: 'GİRİŞ • AY IŞIĞI BALOSU',
+        title: 'Kaderin İki Yüzü',
+        text: 'Aurelia Krallığı’nın en görkemli gecesinde, Prenses Alya taht salonunun balkonunda serin rüzgârı dinlemektedir. Yanına iki farklı adam yaklaşır: Çocukluk dostu ve sadık komutan Prens Burak ile saraya yeni gelen gizemli diplomat Tony. Bu gece verilecek kararlar Alya’nın kaderini belirleyecektir.',
+        chars: ['alya', 'burak', 'tony'],
+        bg: 'radial-gradient(circle at 50% 20%, #1e1338 0%, #090612 75%)',
+        isIntro: true
+      },
+      s1: {
+        chapter: 'BÖLÜM 1 • İLK DANS',
+        title: 'Balkondaki İki Davet',
+        text: 'Müzik yükselirken Prens Burak elini uzatır: "Alya, kuzey sınırından gelen karanlık haberler var. Seni korumak için bu gece yanımda kalmalısın." Aynı anda Tony kadife sesiyle araya girer: "Korkularla geceyi zehirlemeyelim Prenses. Gelin, size sarayın gizli bahçesindeki yıldız çiçeklerini göstereyim."',
+        chars: ['alya', 'burak', 'tony'],
+        bg: 'radial-gradient(circle at 50% 20%, #1e1b4b 0%, #090612 75%)',
+        choices: [
+          { tag: 'Seçenek A • Mantık ve Güven', text: 'Prens Burak’ın elini tut ve kuzey sınırındaki tehlikeyi dinle.', next: 's2_burak', burak: 1, tony: 0 },
+          { tag: 'Seçenek B • Merak ve Cazibe', text: 'Tony’nin gizemli davetini kabul edip gizli bahçeye yürü.', next: 's2_tony', burak: 0, tony: 1 }
+        ]
+      },
+      s2_burak: {
+        chapter: 'BÖLÜM 2 • KUZEYİN GÖLGESİ',
+        title: 'Burak’ın Uyarısı',
+        text: 'Burak seni şövalye muhafızlarının görebileceği aydınlık revaka götürür. "Tony’nin geçmişi silik, Alya. Kraliyet arşivlerinde ailesine dair tek bir kayıt bile yok. Gözleri senin tacında ve kalbinde." Tam o sırada Tony uzaktan kadehini kaldırıp size gülümser.',
+        chars: ['alya', 'burak'],
+        bg: 'radial-gradient(circle at 30% 20%, #0c4a6e 0%, #090612 75%)',
+        choices: [
+          { tag: 'Seçenek A • Tedbir', text: 'Burak’a hak ver ve muhafız sayısını artırmasını emret.', next: 's3_loyal', burak: 2, tony: 0 },
+          { tag: 'Seçenek B • Şüphe', text: 'Burak’ın kıskançlık yaptığını düşün ve Tony ile yüzleşmeye git.', next: 's3_doubt', burak: 0, tony: 1 }
+        ]
+      },
+      s2_tony: {
+        chapter: 'BÖLÜM 2 • ZEHİRLİ İLTİFATLAR',
+        title: 'Ay Bahçesindeki Fısıltı',
+        text: 'Tony, ay ışığında parlayan mor bir çiçeği koparıp Alya’nın saçına takar. "Burak seni sadece korunması gereken zayıf bir cam bebek gibi görüyor Alya. Oysa ben sendeki gerçek kraliçe gücünü görüyorum." Kalbin hızla atmaya başlar; sözleri büyüleyici bir sis gibi zihnini sarar.',
+        chars: ['alya', 'tony'],
+        bg: 'radial-gradient(circle at 70% 20%, #3b0764 0%, #090612 75%)',
+        choices: [
+          { tag: 'Seçenek A • Uyanış', text: 'Bu aşırı övgülerden şüphelen ve Burak’ın yanına dön.', next: 's3_doubt', burak: 1, tony: 0 },
+          { tag: 'Seçenek B • Teslimiyet', text: 'Tony’nin sözlerine kapıl ve ona sarayın gizli geçitlerini anlat.', next: 's3_manipulated', burak: 0, tony: 2 }
+        ]
+      },
+      s3_loyal: {
+        chapter: 'BÖLÜM 3 • KALE SURU',
+        title: 'Sadakatin Sınavı',
+        text: 'Gece yarısı yaklaşırken sarayda elektrikler kesilir ve meşaleler birer birer söner. Prens Burak kılıcını çekip önüne geçer: "Tuzak kuruldu! Seni gizli sığınağa götürmeliyim." Ancak koridorun ucunda Tony belirir: "Burak seni hapsedip tahta el koyacak Alya, bana gel!"',
+        chars: ['burak', 'alya', 'tony'],
+        bg: 'radial-gradient(circle at 30% 20%, #1e3a8a 0%, #090612 75%)',
+        choices: [
+          { tag: 'Seçenek A • Sarsılmaz Güven', text: 'Gözünü bile kırpmadan Prens Burak’ın arkasında dur.', next: 's4_hero_path', burak: 2, tony: 0 },
+          { tag: 'Seçenek B • Son Anda Tereddüt', text: 'Tony’nin yalanına inanıp Burak’ın elini bırak.', next: 's4_trap_path', burak: 0, tony: 2 }
+        ]
+      },
+      s3_doubt: {
+        chapter: 'BÖLÜM 3 • İKİ ATEŞ ARASINDA',
+        title: 'Maskeler Düşüyor',
+        text: 'Kütüphane salonunda Tony ile karşılaşırsın. Tony elindeki yakut kadehi uzatır: "Alya, bu gece benimle kaçarsan tüm krallıklar önümüzde diz çöker." Tam elini uzatacakken kapı savrulur ve Prens Burak nefes nefese içeri girer: "Sakın o kadehi alma Alya, o bir suikastçı!"',
+        chars: ['alya', 'tony', 'burak'],
+        bg: 'radial-gradient(circle at 50% 20%, #311042 0%, #090612 75%)',
+        choices: [
+          { tag: 'Seçenek A • Gerçeği Gör', text: 'Kadehi yere fırlat ve Prens Burak’ın yanına koş.', next: 's4_hero_path', burak: 2, tony: 0 },
+          { tag: 'Seçenek B • Büyülenmiş Kalp', text: 'Burak’ı reddet ve Tony’nin uzattığı kadehi kabul et.', next: 's4_trap_path', burak: 0, tony: 2 }
+        ]
+      },
+      s3_manipulated: {
+        chapter: 'BÖLÜM 3 • KARANLIK YEMİN',
+        title: 'Aşkın Kör Ettiği Gözler',
+        text: 'Tony’nin tatlı sözleri Alya’yı tamamen etkisi altına almıştır. Ona aşık olduğunu düşünen Alya, muhafızları odasından uzaklaştırır. Tony, Alya’nın ellerini tutup alnından öper: "Artık tamamen benimsin sevgilim. Şimdi sonsuz uykumuz için şu iksiri paylaşalım."',
+        chars: ['alya', 'tony'],
+        bg: 'radial-gradient(circle at 70% 20%, #4c0519 0%, #090612 75%)',
+        choices: [
+          { tag: 'Seçenek A • Son Şans', text: 'Kadehteki garip kokuyu fark edip yardım çığlığı at!', next: 's4_hero_path', burak: 1, tony: 0 },
+          { tag: 'Seçenek B • Kör İtaat', text: 'Tony’nin gözlerine bakarak zehirli kadehi son damlasına kadar iç.', next: 'ending_tony_poison', burak: 0, tony: 3 }
+        ]
+      },
+      s4_trap_path: {
+        chapter: 'BÖLÜM 4 • SON PERDE',
+        title: 'Karanlık Kulede Son Karar',
+        text: 'Tony seni kulenin tepesine çıkarır. Yüzündeki nazik gülümseme yerini buz gibi bir nefret ifadesine bırakır: "Senin gibi saf bir prensesi aşık etmek ne kadar da kolaydı..." Elindeki zehir şişesini dudaklarına yaklaştırırken merdivenlerden Burak’ın ayak sesleri duyulur.',
+        chars: ['alya', 'tony'],
+        bg: 'radial-gradient(circle at 70% 20%, #450a0a 0%, #090612 75%)',
+        choices: [
+          { tag: 'Seçenek A • Direniş', text: 'Tony’yi itip "Burak, yardım et!" diye haykır.', next: 's4_hero_path', burak: 1, tony: 0 },
+          { tag: 'Seçenek B • Teslim Oluş', text: 'Kalbin kırık halde direnmeyi bırak ve Tony’nin zehrini iç.', next: 'ending_tony_poison', burak: 0, tony: 3 }
+        ]
+      },
+      s4_hero_path: {
+        chapter: 'BÖLÜM 4 • ÇELİK VE SADAKAT',
+        title: 'Ölümcül Hamle',
+        text: 'Planının bozulduğunu anlayan Tony, pelerininin altından kara bir suikast kılıcı çeker! Gözleri öfkeyle parlayarak doğrudan Prenses Alya’nın kalbine doğru atılır. Mesafe çok kısadır, kaçacak hiçbir yer kalmamıştır. Son anda kimin adına sesleneceksin?',
+        chars: ['tony', 'alya', 'burak'],
+        bg: 'radial-gradient(circle at 50% 20%, #1e1b4b 0%, #090612 75%)',
+        choices: [
+          { tag: 'Seçenek A • Kadere Teslim', text: 'Gözlerini kapat ve Tony’nin merhamet etmesini bekle.', next: 'ending_tony_poison', burak: 0, tony: 2 },
+          { tag: 'Seçenek B • Kahramanın Çağrısı', text: '"BURAK!" diye haykır ve ona güven!', next: 'ending_burak_save', burak: 3, tony: 0 }
+        ]
+      },
+      /* =========================================================
+         FİNAL 1: TONY SEÇİLİRSE (MANİPÜLASYON & ZEHİR SONU)
+         ========================================================= */
+      ending_tony_poison: {
+        chapter: 'KARANLIK SON • ZEHİRLİ AŞK',
+        title: 'Tony’nin İhaneti ve Zehirli Kadeh',
+        text: 'Tony, aşık edip tamamen manipüle ettiği Prenses Alya’nın dudaklarına zehirli kadehi dayadı. Alya son nefesinde Tony’nin gözlerindeki soğuk zaferi gördü. Zehir damarlarına yayılırken taht salonunun mermerlerine yığıldı ve Aurelia’nın son varisi karanlığa yenik düştü...',
+        chars: ['tony', 'alya'],
+        bg: 'radial-gradient(circle at 50% 20%, #450a0a 0%, #050208 85%)',
+        endingType: 'bad',
+        effect: 'poison'
+      },
+      /* =========================================================
+         FİNAL 2: BURAK SEÇİLİRSE (KILIÇ ENGELLEME & KURTULUŞ)
+         ========================================================= */
+      ending_burak_save: {
+        chapter: 'DESTANSI SON • KALKAN VE KILIÇ',
+        title: 'Burak’ın Kılıcı Kaderi Değiştirdi!',
+        text: 'Tony, kılıcını Prenses Alya’ya tam saplayacakken Prens Burak şimşek hızıyla önüne atıldı! Çelik çeliğe çarptı ve kıvılcımlar salonu aydınlattı. Burak tek hamlede Tony’yi silahsız bırakıp diz çöktürdü. Alya’yı kollarına alarak: "Ben hayattayken sana kimse dokunamaz" dedi.',
+        chars: ['burak', 'alya'],
+        bg: 'radial-gradient(circle at 50% 20%, #0c4a6e 0%, #090612 80%)',
+        endingType: 'good',
+        effect: 'sword'
+      }
+    };
+
+    /* =========================================================
+       4. OYUN MOTORU VE SAHNE GEÇİŞLERİ
+       ========================================================= */
+    let burakScore = 0;
+    let tonyScore = 0;
+
+    const sceneCard = document.getElementById('scene-card');
+    const stageVisual = document.getElementById('stage-visual');
+    const chapterLabel = document.getElementById('chapter-label');
+    const storyTitle = document.getElementById('story-title');
+    const storyText = document.getElementById('story-text');
+    const actionArea = document.getElementById('action-area');
+    const endingTagContainer = document.getElementById('ending-tag-container');
+    const ambientBg = document.getElementById('ambient-bg');
+    const flashOverlay = document.getElementById('flash-overlay');
+
+    function triggerScreenEffect(effect) {
+      if (effect === 'sword') {
+        playSound('sword');
+        sceneCard.classList.add('shake');
+        flashOverlay.style.background = 'rgba(56, 189, 248, 0.45)';
+        flashOverlay.style.opacity = '1';
+        setTimeout(() => {
+          flashOverlay.style.opacity = '0';
+          sceneCard.classList.remove('shake');
+        }, 450);
+      } else if (effect === 'poison') {
+        playSound('poison');
+        sceneCard.classList.add('shake');
+        flashOverlay.style.background = 'rgba(16, 185, 129, 0.35)';
+        flashOverlay.style.opacity = '1';
+        setTimeout(() => {
+          flashOverlay.style.opacity = '0';
+          sceneCard.classList.remove('shake');
+        }, 650);
+      } else {
+        playSound('click');
+      }
+    }
+
+    function renderScene(nodeKey) {
+      const node = STORY_NODES[nodeKey];
+      sceneCard.classList.add('fade-out');
+
+      setTimeout(() => {
+        chapterLabel.textContent = node.chapter;
+        storyTitle.textContent = node.title;
+        storyText.textContent = node.text;
+        ambientBg.style.background = node.bg;
+
+        document.getElementById('burak-score').textContent = burakScore;
+        document.getElementById('tony-score').textContent = tonyScore;
+
+        // Görsel sahneyi oluştur
+        stageVisual.innerHTML = '';
+        if (node.effect === 'poison') {
+          const mist = document.createElement('div');
+          mist.className = 'poison-mist';
+          stageVisual.appendChild(mist);
+        }
+        if (node.effect === 'sword') {
+          const slash = document.createElement('div');
+          slash.className = 'sword-clash';
+          stageVisual.appendChild(slash);
+        }
+
+        node.chars.forEach((charKey) => {
+          const charData = CHARACTERS[charKey];
+          const slot = document.createElement('div');
+          slot.className = 'character-slot';
+          if (node.effect === 'poison' && charKey === 'alya') {
+            slot.style.opacity = '0.45';
+            slot.style.transform = 'rotate(12deg) translateY(18px)';
+          }
+          slot.innerHTML = `
+            ${charData.svg}
+            <span class="char-label" style="color:${charData.color}">${charData.name}</span>
+          `;
+          stageVisual.appendChild(slot);
+        });
+
+        // Final etiketi
+        endingTagContainer.innerHTML = '';
+        if (node.endingType === 'bad') {
+          endingTagContainer.innerHTML = `<span class="ending-banner ending-bad">☠️ Kötü Son • Manipülasyon ve Zehir</span>`;
+        } else if (node.endingType === 'good') {
+          endingTagContainer.innerHTML = `<span class="ending-banner ending-good">⚔️ Kahramanlık Sonu • Burak Alya'yı Kurtardı</span>`;
+        }
+
+        // Butonları oluştur
+        actionArea.innerHTML = '';
+        if (node.isIntro) {
+          const startBtn = document.createElement('button');
+          startBtn.className = 'primary-btn';
+          startBtn.innerHTML = '✨ Hikayeye Başla';
+          startBtn.onclick = () => {
+            triggerScreenEffect('click');
+            renderScene('s1');
+          };
+          actionArea.appendChild(startBtn);
+        } else if (node.choices) {
+          const grid = document.createElement('div');
+          grid.className = 'choices-grid';
+          node.choices.forEach((ch) => {
+            const btn = document.createElement('button');
+            btn.className = 'choice-btn';
+            btn.innerHTML = `
+              <span class="choice-tag">${ch.tag}</span>
+              <span class="choice-desc">${ch.text}</span>
+            `;
+            btn.onclick = () => {
+              burakScore += ch.burak;
+              tonyScore += ch.tony;
+              const nextNode = STORY_NODES[ch.next];
+              triggerScreenEffect(nextNode.effect || 'click');
+              renderScene(ch.next);
+            };
+            grid.appendChild(btn);
+          });
+          actionArea.appendChild(grid);
+        } else {
+          const restartBtn = document.createElement('button');
+          restartBtn.className = 'primary-btn';
+          restartBtn.innerHTML = '🔄 Kaderi Yeniden Yaz (Baştan Oyna)';
+          restartBtn.onclick = () => {
+            burakScore = 0;
+            tonyScore = 0;
+            triggerScreenEffect('click');
+            renderScene('start');
+          };
+          actionArea.appendChild(restartBtn);
+        }
+
+        sceneCard.classList.remove('fade-out');
+      }, 240);
+    }
+
+    /* =========================================================
+       5. ARKA PLAN YILDIZ / TOZ PARÇACIKLARI ANİMASYONU
+       ========================================================= */
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 45; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.6,
+        vy: -(Math.random() * 0.4 + 0.15),
+        alpha: Math.random() * 0.6 + 0.2
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.y += p.vy;
+        if (p.y < 0) {
+          p.y = canvas.height;
+          p.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(245, 201, 107, ${p.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Oyunu başlat
+    renderScene('start');
+  </script>
+</body>
+</html>
